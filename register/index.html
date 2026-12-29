@@ -3,359 +3,781 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hawassa University PPMS — Register &amp; OTP</title>
+    <title>Login &amp; Registration — Hawassa University PPMS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
+      :root {
+        --hu-teal: #0d7377;
+        --hu-amber: #f59e0b;
+        --hu-crimson: #e11d48;
+      }
       body {
-        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        font-family:
+          "Inter",
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .font-editorial {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+      .hu-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 1rem;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       }
     </style>
   </head>
-  <body class="min-h-screen bg-slate-50 text-slate-900 flex">
-    <!-- Mobile backdrop -->
+  <body class="min-h-screen flex bg-slate-50 text-slate-900">
     <div
-      id="backdrop"
-      class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"
+      id="sidebarBackdrop"
+      class="fixed inset-0 z-30 bg-slate-900/40 hidden lg:hidden"
     ></div>
 
     <!-- Sidebar -->
     <aside
       id="sidebar"
-      class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0"
+      class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform -translate-x-full lg:translate-x-0"
     >
-      <div
-        class="h-1.5 w-full bg-gradient-to-r from-[#0d7377] via-[#f59e0b] to-[#e11d48]"
-      ></div>
-      <div class="h-16 px-4 border-b border-slate-100 flex items-center gap-3">
-        <svg
-          class="h-10 w-10 shrink-0 rounded-full bg-white p-0.5 ring-2 ring-[#f59e0b]"
-          viewBox="0 0 100 100"
-          aria-label="Hawassa University Logo"
-        >
-          <circle
-            cx="50"
-            cy="50"
-            r="46"
-            fill="#fff"
-            stroke="#095256"
-            stroke-width="5"
-          />
-          <circle cx="50" cy="50" r="35" fill="#0d7377" />
-          <rect
-            x="32"
-            y="42"
-            width="36"
-            height="22"
-            rx="3"
-            fill="#fef08a"
-            stroke="#e11d48"
-            stroke-width="2.5"
-          />
-          <line
-            x1="50"
-            y1="42"
-            x2="50"
-            y2="64"
-            stroke="#e11d48"
-            stroke-width="2"
-          />
-        </svg>
-        <div class="min-w-0">
-          <div class="text-sm font-bold text-[#095256] truncate">
-            Hawassa University
-          </div>
-          <div
-            class="text-[10px] font-semibold text-[#f59e0b] uppercase tracking-wider"
+      <div class="p-4 space-y-5 overflow-y-auto">
+        <div class="flex items-center gap-3 pb-4 border-b border-slate-200">
+          <svg
+            class="w-10 h-10 shrink-0"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-label="Hawassa University Crest"
           >
-            PPMS Onboarding
-          </div>
-        </div>
-      </div>
-
-      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-[13px]">
-        <div
-          class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-1 pb-1.5"
-        >
-          Account &amp; Access
-        </div>
-        <a
-          href="../register/index.html"
-          class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#e6f4f4] text-[#0d7377] font-semibold"
-        >
-          <span>Register &amp; OTP</span>
-          <span
-            class="text-[10px] px-1.5 py-0.5 rounded bg-[#0d7377] text-white"
-            >Active</span
-          >
-        </a>
-        <a
-          href="../visitor/index.html"
-          class="flex items-center justify-between px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
-        >
-          <span>Public repository</span>
-          <span class="text-[10px] text-slate-400">Read-only</span>
-        </a>
-
-        <div
-          class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1.5"
-        >
-          Role Dashboards
-        </div>
-        <a
-          href="../student/index.html"
-          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
-          >Student &amp; team workspace</a
-        >
-        <a
-          href="../advisor/index.html"
-          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
-          >Advisor supervision (2+)</a
-        >
-        <a
-          href="../examiner/index.html"
-          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
-          >Examiner evaluation</a
-        >
-        <a
-          href="../depthead/index.html"
-          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
-          >Department Head console</a
-        >
-      </nav>
-
-      <div
-        class="p-3 border-t border-slate-100 text-xs text-slate-500 space-y-1"
-      >
-        <div class="font-semibold text-slate-800">Campus Cascade Active</div>
-        <div>Select campus to filter departments automatically.</div>
-      </div>
-    </aside>
-
-    <div class="flex-1 flex flex-col min-w-0">
-      <header
-        class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30"
-      >
-        <div class="flex items-center gap-3">
-          <button
-            id="menuBtn"
-            class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600"
-          >
-            ☰
-          </button>
+            <circle
+              cx="32"
+              cy="32"
+              r="30"
+              fill="#0d7377"
+              stroke="#f59e0b"
+              stroke-width="3"
+            />
+            <path
+              d="M32 12L50 22V35C50 45.5 42.3 52.8 32 56C21.7 52.8 14 45.5 14 35V22L32 12Z"
+              fill="#ffffff"
+              stroke="#f59e0b"
+              stroke-width="2"
+            />
+            <text
+              x="32"
+              y="38"
+              text-anchor="middle"
+              fill="#0d7377"
+              font-size="16"
+              font-weight="800"
+            >
+              HU
+            </text>
+          </svg>
           <div>
-            <h1 class="text-base sm:text-lg font-bold text-slate-900">
-              Registration &amp; OTP Verification
-            </h1>
-            <p class="text-xs text-slate-500 hidden sm:block">
-              Campus-aware department selection, ID, year &amp; section
+            <p class="text-sm font-bold text-slate-900">Hawassa University</p>
+            <p
+              class="text-[11px] font-semibold uppercase tracking-wider text-teal-700 italic"
+            >
+              Account &amp; Access
             </p>
           </div>
         </div>
-        <span
-          class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#e6f4f4] text-[#095256]"
-          >Step 1 of 2</span
+
+        <div
+          id="sidebarSessionCard"
+          class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/70 space-y-1"
         >
+          <p
+            class="text-[11px] font-bold uppercase tracking-wider text-teal-900"
+          >
+            Current Session
+          </p>
+          <p id="sidebarUserText" class="text-xs text-slate-700">
+            Not signed in yet.
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <p
+            class="px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1"
+          >
+            Portals
+          </p>
+          <a
+            href="../index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100"
+            >Home Launcher</a
+          >
+          <a
+            href="./index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm font-semibold bg-teal-50 text-teal-800 border border-teal-200/70"
+            >Login / Registration</a
+          >
+          <a
+            href="../student/index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100"
+            >Student Portal</a
+          >
+          <a
+            href="../advisor/index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100"
+            >Advisor Portal</a
+          >
+          <a
+            href="../examiner/index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100"
+            >Examiner Portal</a
+          >
+          <a
+            href="../depthead/index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100"
+            >Dept Head Console</a
+          >
+          <a
+            href="../visitor/index.html"
+            class="flex items-center px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100"
+            >Public Repository</a
+          >
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50/70 space-y-2">
+        <button
+          id="logoutBtn"
+          type="button"
+          class="w-full px-3 py-2 rounded-lg bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hidden"
+        >
+          Sign Out
+        </button>
+        <p class="text-[11px] text-slate-400 text-center">
+          Local demo auth •
+          <code class="text-slate-600">hu_ppms_accounts_v1</code>
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header
+        class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200"
+      >
+        <div
+          class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              id="sidebarToggle"
+              type="button"
+              class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-sm font-medium"
+            >
+              Menu
+            </button>
+            <div>
+              <h1
+                class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight"
+              >
+                <span class="font-editorial italic text-teal-800"
+                  >Hawassa University</span
+                >
+                PPMS Access
+              </h1>
+              <p class="text-xs text-slate-500">
+                Sign in to your existing account or register with campus,
+                department, year &amp; semester details.
+              </p>
+            </div>
+          </div>
+        </div>
       </header>
 
-      <main class="flex-1 p-4 sm:p-6 max-w-4xl w-full mx-auto space-y-6">
-        <form
-          id="regForm"
-          class="bg-white rounded-2xl border border-slate-200 p-6 space-y-5 shadow-sm"
-        >
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700"
-                >Full Name</span
-              >
-              <input
-                required
-                id="fullName"
-                placeholder="e.g., Degife Tise"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0d7377]"
-              />
-            </label>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700"
-                >University ID</span
-              >
-              <input
-                required
-                id="userId"
-                placeholder="e.g., 1798/16"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#0d7377]"
-              />
-            </label>
-          </div>
-
+      <main
+        class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1"
+      >
+        <!-- Auth Card -->
+        <section class="lg:col-span-8 hu-card p-6 space-y-5">
+          <!-- Mode Toggle -->
           <div
-            class="p-4 rounded-xl bg-[#e6f4f4]/70 border border-[#0d7377]/20 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold w-full sm:w-auto"
           >
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700">Campus</span>
-              <select
-                id="campusSelect"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm"
-              >
-                <option value="Main Campus (Amaro / IoT)">
-                  Main Campus (Amaro / IoT)
-                </option>
-                <option value="College of Natural & Computational Sciences">
-                  College of Natural &amp; Computational Sciences
-                </option>
-                <option value="College of Business & Economics">
-                  College of Business &amp; Economics
-                </option>
-                <option value="Awada Campus">Awada Campus</option>
-              </select>
-            </label>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700"
-                >Department (Auto-Filtered)</span
-              >
-              <select
-                id="deptSelect"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm"
-              ></select>
-            </label>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700"
-                >Academic Year</span
-              >
-              <select
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm"
-              >
-                <option>Year 5 (Senior)</option>
-                <option>Year 4</option>
-                <option>Year 3</option>
-              </select>
-            </label>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700"
-                >Department Section</span
-              >
-              <select
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm"
-              >
-                <option>Section A</option>
-                <option>Section B</option>
-                <option>Section C</option>
-                <option>Extension / Weekend</option>
-              </select>
-            </label>
-            <label class="block space-y-1">
-              <span class="text-xs font-semibold text-slate-700"
-                >OTP Delivery</span
-              >
-              <select
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm"
-              >
-                <option>Email OTP</option>
-                <option>SMS OTP</option>
-              </select>
-            </label>
-          </div>
-
-          <div
-            id="otpPanel"
-            class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3"
-          >
-            <div class="text-xs font-bold text-amber-900">
-              OTP sent! Enter code (4+ digits) to enter Student Workspace:
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input
-                id="otpCode"
-                placeholder="482910"
-                class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-mono"
-              />
-              <button
-                type="button"
-                id="verifyOtpBtn"
-                class="px-4 py-2 rounded-xl bg-[#095256] text-white text-xs font-semibold"
-              >
-                Verify &amp; Continue
-              </button>
-            </div>
-            <div id="otpMsg" class="text-xs text-rose-600 hidden">
-              Please enter at least 4 digits.
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <a
-              href="../depthead/index.html"
-              class="text-xs font-semibold text-[#0d7377] hover:underline"
-              >Open Dept Head Console →</a
-            >
             <button
-              type="submit"
-              class="px-5 py-2.5 rounded-xl bg-[#0d7377] text-white text-sm font-semibold hover:bg-[#095256]"
+              id="tabLogin"
+              type="button"
+              class="flex-1 sm:flex-none px-5 py-2 rounded-lg bg-white text-teal-800 shadow-sm"
             >
-              Send OTP
+              Login
+            </button>
+            <button
+              id="tabRegister"
+              type="button"
+              class="flex-1 sm:flex-none px-5 py-2 rounded-lg text-slate-600"
+            >
+              Register Account
             </button>
           </div>
-        </form>
+
+          <div
+            id="authNotice"
+            class="hidden p-3 rounded-xl text-xs font-medium border"
+          ></div>
+
+          <!-- Draft title banner if coming from Public Repository -->
+          <div
+            id="draftTitleBanner"
+            class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"
+          >
+            <strong>Selected title from Public Repository:</strong>
+            <span id="draftTitleText" class="italic"></span>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label
+                for="loginId"
+                class="block text-xs font-semibold text-slate-700 mb-1"
+                >Student / Staff ID or Email</label
+              >
+              <input
+                id="loginId"
+                type="text"
+                required
+                placeholder="e.g., 1798/16 or student@hu.edu.et"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+              />
+            </div>
+            <div>
+              <label
+                for="loginPassword"
+                class="block text-xs font-semibold text-slate-700 mb-1"
+                >Password</label
+              >
+              <input
+                id="loginPassword"
+                type="password"
+                required
+                placeholder="Enter your password"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold"
+            >
+              Sign In to PPMS
+            </button>
+            <p class="text-xs text-slate-500 text-center">
+              Don’t have an account yet?
+              <button
+                type="button"
+                id="switchToRegister"
+                class="text-teal-700 font-bold hover:underline"
+              >
+                Register here
+              </button>
+            </p>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="regName"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Full Name</label
+                >
+                <input
+                  id="regName"
+                  type="text"
+                  required
+                  placeholder="e.g., Abebe Kebede"
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                />
+              </div>
+              <div>
+                <label
+                  for="regIdEmail"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Student ID or Email</label
+                >
+                <input
+                  id="regIdEmail"
+                  type="text"
+                  required
+                  placeholder="e.g., 1798/16 or user@hu.edu.et"
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="regPassword"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Create Password</label
+                >
+                <input
+                  id="regPassword"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="At least 4 characters"
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                />
+              </div>
+              <div>
+                <label
+                  for="regCampus"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Campus</label
+                >
+                <select
+                  id="regCampus"
+                  required
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                >
+                  <option value="Main Campus (Hawassa)">
+                    Main Campus (Hawassa)
+                  </option>
+                  <option value="Institute of Technology (IoT)">
+                    Institute of Technology (IoT)
+                  </option>
+                  <option value="Daye Campus">Daye Campus</option>
+                  <option value="Yirgalem Campus">Yirgalem Campus</option>
+                  <option value="Hawassa Health Sciences Campus">
+                    Hawassa Health Sciences Campus
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="regDept"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Department</label
+                >
+                <select
+                  id="regDept"
+                  required
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                >
+                  <option value="Information Technology">
+                    Information Technology
+                  </option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Software Engineering">
+                    Software Engineering
+                  </option>
+                  <option value="Information Systems">
+                    Information Systems
+                  </option>
+                  <option value="Data Science">Data Science</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="regStartYear"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Start Year</label
+                >
+                <input
+                  id="regStartYear"
+                  type="number"
+                  min="2018"
+                  max="2030"
+                  value="2023"
+                  required
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label
+                  for="regAcademicYear"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Academic Year</label
+                >
+                <select
+                  id="regAcademicYear"
+                  required
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                >
+                  <option value="Graduating Class (Final Year)">
+                    Graduating Class
+                  </option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Non-Graduating Student">Non-Graduating</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="regSemester"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Semester</label
+                >
+                <select
+                  id="regSemester"
+                  required
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                >
+                  <option value="Semester I">Semester I</option>
+                  <option value="Semester II">Semester II</option>
+                  <option value="Summer">Summer</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="regProjectStatus"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Final Year Project</label
+                >
+                <select
+                  id="regProjectStatus"
+                  required
+                  class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+                >
+                  <option value="Not Started">Not Started</option>
+                  <option value="Proposal Stage">Proposal Stage</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed / Defense">
+                    Completed / Defense
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="regProjectTitle"
+                class="block text-xs font-semibold text-slate-700 mb-1"
+                >Proposed Project Title (optional)</label
+              >
+              <input
+                id="regProjectTitle"
+                type="text"
+                placeholder="Auto-filled if selected in Public Repository"
+                class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold"
+            >
+              Create Account &amp; Save Academic Profile
+            </button>
+            <p class="text-xs text-slate-500 text-center">
+              Already have an account?
+              <button
+                type="button"
+                id="switchToLogin"
+                class="text-teal-700 font-bold hover:underline"
+              >
+                Login here
+              </button>
+            </p>
+          </form>
+        </section>
+
+        <!-- Active Profile Summary Panel -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="hu-card p-5 space-y-3">
+            <h2 class="text-sm font-extrabold text-slate-900">
+              Academic Profile Summary
+            </h2>
+            <div id="profileEmpty" class="text-xs italic text-slate-500">
+              Login or register to display your campus, department, academic
+              year, and semester details here.
+            </div>
+            <div id="profileDetails" class="hidden space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
+                <p id="pName" class="text-sm font-extrabold text-teal-900"></p>
+                <p id="pId" class="font-mono text-[11px] text-teal-700"></p>
+              </div>
+              <dl class="space-y-1.5">
+                <div
+                  class="flex justify-between gap-2 border-b border-slate-100 pb-1"
+                >
+                  <dt class="text-slate-500">Campus</dt>
+                  <dd
+                    id="pCampus"
+                    class="font-semibold text-slate-900 text-right"
+                  ></dd>
+                </div>
+                <div
+                  class="flex justify-between gap-2 border-b border-slate-100 pb-1"
+                >
+                  <dt class="text-slate-500">Department</dt>
+                  <dd
+                    id="pDept"
+                    class="font-semibold text-slate-900 text-right"
+                  ></dd>
+                </div>
+                <div
+                  class="flex justify-between gap-2 border-b border-slate-100 pb-1"
+                >
+                  <dt class="text-slate-500">Start Year</dt>
+                  <dd
+                    id="pStartYear"
+                    class="font-semibold text-slate-900 text-right"
+                  ></dd>
+                </div>
+                <div
+                  class="flex justify-between gap-2 border-b border-slate-100 pb-1"
+                >
+                  <dt class="text-slate-500">Academic Year</dt>
+                  <dd
+                    id="pAcademicYear"
+                    class="font-semibold text-amber-800 text-right"
+                  ></dd>
+                </div>
+                <div
+                  class="flex justify-between gap-2 border-b border-slate-100 pb-1"
+                >
+                  <dt class="text-slate-500">Semester</dt>
+                  <dd
+                    id="pSemester"
+                    class="font-semibold text-slate-900 text-right"
+                  ></dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Project Status</dt>
+                  <dd
+                    id="pStatus"
+                    class="font-semibold text-teal-800 text-right"
+                  ></dd>
+                </div>
+              </dl>
+              <div
+                id="pTitleWrap"
+                class="hidden p-2.5 rounded-lg bg-slate-50 border border-slate-200"
+              >
+                <p class="text-[10px] font-bold uppercase text-slate-400">
+                  Draft Project Title
+                </p>
+                <p
+                  id="pTitle"
+                  class="font-medium text-slate-800 mt-0.5 italic"
+                ></p>
+              </div>
+              <a
+                href="../student/index.html"
+                class="block w-full text-center py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold"
+              >
+                Open Student Portal →
+              </a>
+            </div>
+          </div>
+        </aside>
       </main>
     </div>
 
     <script>
-      const campusDepts = {
-        "Main Campus (Amaro / IoT)": [
-          "Information Technology",
-          "Computer Science",
-          "Software Engineering",
-          "Information Systems",
-        ],
-        "College of Natural & Computational Sciences": [
-          "Mathematics",
-          "Statistics",
-          "Computer Science",
-          "Physics",
-        ],
-        "College of Business & Economics": [
-          "Management",
-          "Accounting & Finance",
-          "Economics",
-        ],
-        "Awada Campus": [
-          "Agro-Engineering",
-          "Food Science & Post-Harvest Technology",
-        ],
-      };
-      const campusEl = document.getElementById("campusSelect");
-      const deptEl = document.getElementById("deptSelect");
-      const sync = () => {
-        deptEl.innerHTML = (campusDepts[campusEl.value] || [])
-          .map((d) => `<option value="${d}">${d}</option>`)
-          .join("");
-      };
-      campusEl.addEventListener("change", sync);
-      sync();
+      const ACCOUNTS_KEY = "hu_ppms_accounts_v1";
+      const SESSION_KEY = "hu_ppms_session_v1";
+      const DRAFT_TITLE_KEY = "hu_ppms_draft_title_v1";
 
-      document.getElementById("regForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        document.getElementById("otpPanel").classList.remove("hidden");
-      });
-      document.getElementById("verifyOtpBtn").addEventListener("click", () => {
-        const val = document.getElementById("otpCode").value.trim();
-        if (val.length < 4) {
-          document.getElementById("otpMsg").classList.remove("hidden");
+      function loadAccounts() {
+        try {
+          return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || [];
+        } catch {
+          return [];
+        }
+      }
+      function saveAccounts(list) {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list));
+      }
+      function loadSession() {
+        try {
+          return JSON.parse(localStorage.getItem(SESSION_KEY));
+        } catch {
+          return null;
+        }
+      }
+      function saveSession(user) {
+        if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+        else localStorage.removeItem(SESSION_KEY);
+      }
+
+      function showNotice(text, tone = "teal") {
+        const el = document.getElementById("authNotice");
+        el.textContent = text;
+        el.className =
+          tone === "rose"
+            ? "p-3 rounded-xl text-xs font-medium border bg-rose-50 border-rose-200 text-rose-800"
+            : "p-3 rounded-xl text-xs font-medium border bg-teal-50 border-teal-200 text-teal-900";
+        el.classList.remove("hidden");
+      }
+
+      function setMode(mode) {
+        const isLogin = mode === "login";
+        document
+          .getElementById("loginForm")
+          .classList.toggle("hidden", !isLogin);
+        document
+          .getElementById("registerForm")
+          .classList.toggle("hidden", isLogin);
+        document.getElementById("tabLogin").className = isLogin
+          ? "flex-1 sm:flex-none px-5 py-2 rounded-lg bg-white text-teal-800 shadow-sm"
+          : "flex-1 sm:flex-none px-5 py-2 rounded-lg text-slate-600";
+        document.getElementById("tabRegister").className = !isLogin
+          ? "flex-1 sm:flex-none px-5 py-2 rounded-lg bg-white text-amber-800 shadow-sm"
+          : "flex-1 sm:flex-none px-5 py-2 rounded-lg text-slate-600";
+        document.getElementById("authNotice").classList.add("hidden");
+      }
+
+      function renderSession() {
+        const user = loadSession();
+        document
+          .getElementById("profileEmpty")
+          .classList.toggle("hidden", Boolean(user));
+        document
+          .getElementById("profileDetails")
+          .classList.toggle("hidden", !user);
+        document.getElementById("logoutBtn").classList.toggle("hidden", !user);
+
+        if (!user) {
+          document.getElementById("sidebarUserText").textContent =
+            "Not signed in yet.";
           return;
         }
-        window.location.href = "../student/index.html";
+        document.getElementById("sidebarUserText").textContent =
+          `${user.name} • ${user.department}`;
+        document.getElementById("pName").textContent = user.name;
+        document.getElementById("pId").textContent = user.idOrEmail;
+        document.getElementById("pCampus").textContent = user.campus;
+        document.getElementById("pDept").textContent = user.department;
+        document.getElementById("pStartYear").textContent = user.startYear;
+        document.getElementById("pAcademicYear").textContent =
+          user.academicYear;
+        document.getElementById("pSemester").textContent = user.semester;
+        document.getElementById("pStatus").textContent = user.projectStatus;
+
+        const hasTitle = Boolean(user.projectTitle);
+        document
+          .getElementById("pTitleWrap")
+          .classList.toggle("hidden", !hasTitle);
+        if (hasTitle)
+          document.getElementById("pTitle").textContent = user.projectTitle;
+      }
+
+      // Prefill draft title from Public Repository if present
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_TITLE_KEY));
+        if (draft && draft.title) {
+          document
+            .getElementById("draftTitleBanner")
+            .classList.remove("hidden");
+          document.getElementById("draftTitleText").textContent = draft.title;
+          document.getElementById("regProjectTitle").value = draft.title;
+          if (draft.department && draft.department !== "all") {
+            document.getElementById("regDept").value = draft.department;
+          }
+        }
+      } catch {}
+
+      document
+        .getElementById("tabLogin")
+        .addEventListener("click", () => setMode("login"));
+      document
+        .getElementById("tabRegister")
+        .addEventListener("click", () => setMode("register"));
+      document
+        .getElementById("switchToRegister")
+        .addEventListener("click", () => setMode("register"));
+      document
+        .getElementById("switchToLogin")
+        .addEventListener("click", () => setMode("login"));
+
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const accounts = loadAccounts();
+          const idOrEmail = document.getElementById("regIdEmail").value.trim();
+          if (
+            accounts.some(
+              (a) => a.idOrEmail.toLowerCase() === idOrEmail.toLowerCase(),
+            )
+          ) {
+            showNotice(
+              "An account with this ID/email already exists. Please use Login instead.",
+              "rose",
+            );
+            return;
+          }
+          const user = {
+            name: document.getElementById("regName").value.trim(),
+            idOrEmail,
+            password: document.getElementById("regPassword").value,
+            campus: document.getElementById("regCampus").value,
+            department: document.getElementById("regDept").value,
+            startYear: document.getElementById("regStartYear").value,
+            academicYear: document.getElementById("regAcademicYear").value,
+            semester: document.getElementById("regSemester").value,
+            projectStatus: document.getElementById("regProjectStatus").value,
+            projectTitle: document
+              .getElementById("regProjectTitle")
+              .value.trim(),
+          };
+          accounts.push(user);
+          saveAccounts(accounts);
+          saveSession(user);
+          showNotice(
+            `Welcome, ${user.name}! Your account has been created and signed in.`,
+          );
+          renderSession();
+        });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const idOrEmail = document
+          .getElementById("loginId")
+          .value.trim()
+          .toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+        const found = loadAccounts().find(
+          (a) =>
+            a.idOrEmail.toLowerCase() === idOrEmail && a.password === password,
+        );
+        if (!found) {
+          showNotice(
+            "Account not found or wrong password. If you are new, click Register Account.",
+            "rose",
+          );
+          return;
+        }
+        saveSession(found);
+        showNotice(
+          `Signed in as ${found.name} (${found.campus} • ${found.semester}).`,
+        );
+        renderSession();
       });
 
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        saveSession(null);
+        renderSession();
+        showNotice("You have signed out.");
+      });
+
+      // Mobile sidebar
       const sidebar = document.getElementById("sidebar");
-      const backdrop = document.getElementById("backdrop");
-      document.getElementById("menuBtn").addEventListener("click", () => {
+      const backdrop = document.getElementById("sidebarBackdrop");
+      document.getElementById("sidebarToggle").addEventListener("click", () => {
         sidebar.classList.remove("-translate-x-full");
         backdrop.classList.remove("hidden");
       });
@@ -363,6 +785,8 @@
         sidebar.classList.add("-translate-x-full");
         backdrop.classList.add("hidden");
       });
+
+      renderSession();
     </script>
   </body>
 </html>
