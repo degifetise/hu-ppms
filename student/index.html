@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hawassa University PPMS — Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 flex">
+    <div
+      id="backdrop"
+      class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"
+    ></div>
+
+    <aside
+      id="sidebar"
+      class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0"
+    >
+      <div
+        class="h-1.5 w-full bg-gradient-to-r from-[#0d7377] via-[#f59e0b] to-[#e11d48]"
+      ></div>
+      <div class="h-16 px-4 border-b border-slate-100 flex items-center gap-3">
+        <svg
+          class="h-10 w-10 shrink-0 rounded-full bg-white p-0.5 ring-2 ring-[#f59e0b]"
+          viewBox="0 0 100 100"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            fill="#fff"
+            stroke="#095256"
+            stroke-width="5"
+          />
+          <circle cx="50" cy="50" r="35" fill="#0d7377" />
+          <rect
+            x="32"
+            y="42"
+            width="36"
+            height="22"
+            rx="3"
+            fill="#fef08a"
+            stroke="#e11d48"
+            stroke-width="2.5"
+          />
+        </svg>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-[#095256] truncate">
+            Hawassa University
+          </div>
+          <div class="text-[10px] font-semibold text-[#f59e0b] uppercase">
+            Student Workspace
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-[13px]">
+        <div
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-1 pb-1.5"
+        >
+          Team &amp; Workflow
+        </div>
+        <a
+          href="#overview"
+          class="block px-3 py-2.5 rounded-xl bg-[#e6f4f4] text-[#0d7377] font-semibold"
+          >Team overview &amp; chat</a
+        >
+        <a
+          href="#titles"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Submit 3+ titles</a
+        >
+        <a
+          href="#progress"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Progress charts</a
+        >
+
+        <div
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1.5"
+        >
+          Portals
+        </div>
+        <a
+          href="../advisor/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Advisor portal</a
+        >
+        <a
+          href="../examiner/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Examiner portal</a
+        >
+        <a
+          href="../depthead/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Dept Head console</a
+        >
+        <a
+          href="../visitor/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Public repository</a
+        >
+      </nav>
+
+      <div class="p-3 border-t border-slate-100 space-y-2">
+        <div class="px-3 py-2 rounded-xl bg-slate-50 text-xs">
+          <div class="font-semibold text-slate-800">IT Group 04</div>
+          <div class="text-slate-500">
+            Join Code:
+            <span class="font-mono text-[#0d7377] font-bold">HU-IT-4092</span>
+          </div>
+        </div>
+        <a
+          href="../register/index.html"
+          class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-600"
+          >Sign out / Register</a
+        >
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header
+        class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30"
+      >
+        <div class="flex items-center gap-3">
+          <button
+            id="menuBtn"
+            class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600"
+          >
+            ☰
+          </button>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900">
+              Student &amp; Team Dashboard
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              3–5 members • Advisor: Mr. Girma N. • Resubmissions left: 2/2
+            </p>
+          </div>
+        </div>
+        <span
+          class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#e6f4f4] text-[#095256]"
+          >Semester 1: Proposal</span
+        >
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
+        <section id="overview" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div
+            class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+          >
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900">Team Members</h2>
+              <span class="text-xs font-semibold text-[#0d7377]"
+                >4 / 5 Members</span
+              >
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Degife Tise</strong>
+                <div class="text-xs text-slate-500">1798/16 • Team Leader</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Yitayal Minale</strong>
+                <div class="text-xs text-slate-500">3909/16 • Member</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Abraham Ayssa</strong>
+                <div class="text-xs text-slate-500">1402/16 • Member</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Mihret Wondimagegn</strong>
+                <div class="text-xs text-slate-500">2811/16 • Member</div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col"
+          >
+            <h2 class="font-bold text-sm text-slate-900 mb-3">
+              All-Teammates Chat
+            </h2>
+            <div
+              id="chatLog"
+              class="flex-1 space-y-2 max-h-56 overflow-y-auto mb-3 text-xs"
+            >
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <strong>Degife:</strong> Uploaded UML diagrams.
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <strong>Mihret:</strong> Drafting similarity notes.
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <input
+                id="chatInput"
+                placeholder="Message all teammates..."
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+              <button
+                id="sendBtn"
+                class="px-3.5 py-2 rounded-xl bg-[#0d7377] text-white text-xs font-semibold"
+              >
+                Send
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="titles"
+          class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+        >
+          <h2 class="font-bold text-slate-900">
+            Submit 3+ Project Titles (Advisory Similarity Check)
+          </h2>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="titleInput"
+              placeholder="Enter a project title..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+            />
+            <button
+              id="addTitleBtn"
+              class="px-4 py-2.5 rounded-xl bg-[#0d7377] text-white text-sm font-semibold"
+            >
+              Add Title
+            </button>
+          </div>
+          <ul
+            id="titleList"
+            class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm"
+          >
+            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>PPMS with Similarity Checker</strong>
+              <div class="text-xs text-[#0d7377] mt-1">
+                34% match • Approved
+              </div>
+            </li>
+            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>Smart Campus Attendance App</strong>
+              <div class="text-xs text-[#e11d48] mt-1">
+                72% match • Rejected
+              </div>
+            </li>
+            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>IoT Lab Booking Portal</strong>
+              <div class="text-xs text-[#f59e0b] mt-1">18% match • Pending</div>
+            </li>
+          </ul>
+        </section>
+
+        <section
+          id="progress"
+          class="bg-white rounded-2xl border border-slate-200 p-6"
+        >
+          <h2 class="font-bold text-slate-900 mb-3">
+            Team Milestone Progress (Chart.js)
+          </h2>
+          <div class="h-64"><canvas id="studentChart"></canvas></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      new Chart(document.getElementById("studentChart"), {
+        type: "line",
+        data: {
+          labels: [
+            "Team Setup",
+            "3+ Titles",
+            "Proposal Draft",
+            "Advisor Review",
+            "Defense Ready",
+          ],
+          datasets: [
+            {
+              label: "Completion %",
+              data: [100, 100, 75, 45, 20],
+              borderColor: "#0d7377",
+              backgroundColor: "rgba(13, 115, 119, 0.15)",
+              fill: true,
+              tension: 0.35,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { max: 100, beginAtZero: true } },
+        },
+      });
+
+      document.getElementById("sendBtn").addEventListener("click", () => {
+        const inp = document.getElementById("chatInput");
+        if (!inp.value.trim()) return;
+        const el = document.createElement("div");
+        el.className =
+          "p-2.5 rounded-xl bg-[#e6f4f4]/70 border border-[#0d7377]/20";
+        el.innerHTML = `<strong>You:</strong> ${inp.value.trim()}`;
+        document.getElementById("chatLog").appendChild(el);
+        inp.value = "";
+      });
+
+      document.getElementById("addTitleBtn").addEventListener("click", () => {
+        const inp = document.getElementById("titleInput");
+        if (!inp.value.trim()) return;
+        const li = document.createElement("li");
+        li.className =
+          "p-3.5 rounded-xl bg-[#e6f4f4]/50 border border-[#0d7377]/20";
+        li.innerHTML = `<strong>${inp.value.trim()}</strong><div class="text-xs text-[#f59e0b] mt-1">24% match • Pending</div>`;
+        document.getElementById("titleList").appendChild(li);
+        inp.value = "";
+      });
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      });
+      backdrop.addEventListener("click", () => {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      });
+    </script>
+  </body>
+</html>

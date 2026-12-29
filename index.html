@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hawassa University PPMS — Launch Portals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div
+      class="h-1.5 w-full bg-gradient-to-r from-[#0d7377] via-[#f59e0b] to-[#e11d48]"
+    ></div>
+
+    <header class="bg-white border-b border-slate-200 px-6 py-4">
+      <div class="max-w-5xl mx-auto flex items-center gap-3">
+        <svg
+          class="h-10 w-10 shrink-0 rounded-full bg-white p-0.5 ring-2 ring-[#f59e0b]"
+          viewBox="0 0 100 100"
+          aria-label="Hawassa University Logo"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            fill="#fff"
+            stroke="#095256"
+            stroke-width="5"
+          />
+          <circle cx="50" cy="50" r="35" fill="#0d7377" />
+          <rect
+            x="32"
+            y="42"
+            width="36"
+            height="22"
+            rx="3"
+            fill="#fef08a"
+            stroke="#e11d48"
+            stroke-width="2.5"
+          />
+        </svg>
+        <div>
+          <h1 class="text-lg font-bold text-[#095256]">
+            Hawassa University — PPMS
+          </h1>
+          <p class="text-xs text-slate-500">
+            Select a dashboard portal to open
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a
+          href="./register/index.html"
+          class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#0d7377] transition shadow-sm"
+        >
+          <div class="text-xs font-bold text-[#0d7377] uppercase">
+            Onboarding
+          </div>
+          <div class="text-base font-bold text-slate-900 mt-1">
+            Register &amp; OTP
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Campus-to-department filter, ID, year &amp; section.
+          </p>
+        </a>
+        <a
+          href="./student/index.html"
+          class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#0d7377] transition shadow-sm"
+        >
+          <div class="text-xs font-bold text-[#0d7377] uppercase">Team</div>
+          <div class="text-base font-bold text-slate-900 mt-1">
+            Student Workspace
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Join code, team chat, 3+ titles &amp; progress chart.
+          </p>
+        </a>
+        <a
+          href="./advisor/index.html"
+          class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#0d7377] transition shadow-sm"
+        >
+          <div class="text-xs font-bold text-[#0d7377] uppercase">
+            Supervision
+          </div>
+          <div class="text-base font-bold text-slate-900 mt-1">
+            Advisor Portal
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Review proposals &amp; supervise 2+ teams.
+          </p>
+        </a>
+        <a
+          href="./examiner/index.html"
+          class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#0d7377] transition shadow-sm"
+        >
+          <div class="text-xs font-bold text-[#0d7377] uppercase">
+            Evaluation
+          </div>
+          <div class="text-base font-bold text-slate-900 mt-1">
+            Examiner Portal
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Conflict-free scoring &amp; resubmission tracking.
+          </p>
+        </a>
+        <a
+          href="./depthead/index.html"
+          class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#0d7377] transition shadow-sm"
+        >
+          <div class="text-xs font-bold text-[#0d7377] uppercase">
+            Administration
+          </div>
+          <div class="text-base font-bold text-slate-900 mt-1">
+            Dept Head Console
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Register advisors, assign staff &amp; publish archives.
+          </p>
+        </a>
+        <a
+          href="./visitor/index.html"
+          class="bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#0d7377] transition shadow-sm"
+        >
+          <div class="text-xs font-bold text-[#f59e0b] uppercase">Public</div>
+          <div class="text-base font-bold text-slate-900 mt-1">
+            Public Repository
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Live demos, ratings, features &amp; public comments.
+          </p>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

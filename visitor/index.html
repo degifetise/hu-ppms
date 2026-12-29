@@ -1,0 +1,296 @@
+<!-- ... existing code ... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hawassa University PPMS — Public Repository</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex">
+  <div id="backdrop" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
+
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#0d7377] via-[#f59e0b] to-[#e11d48]"></div>
+    <div class="h-16 px-4 border-b border-slate-100 flex items-center gap-3">
+      <svg class="h-10 w-10 shrink-0 rounded-full bg-white p-0.5 ring-2 ring-[#f59e0b]" viewBox="0 0 100 100" aria-label="Hawassa University Logo">
+        <circle cx="50" cy="50" r="46" fill="#fff" stroke="#095256" stroke-width="5" />
+        <circle cx="50" cy="50" r="35" fill="#0d7377" />
+        <rect x="32" y="42" width="36" height="22" rx="3" fill="#fef08a" stroke="#e11d48" stroke-width="2.5" />
+      </svg>
+      <div class="min-w-0">
+        <div class="text-sm font-bold text-[#095256] truncate">Hawassa University</div>
+        <div class="text-[10px] font-semibold text-[#f59e0b] uppercase">Public Repository</div>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-[13px]">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-1 pb-1.5">Repository</div>
+      <a href="#projects" class="block px-3 py-2.5 rounded-xl bg-[#e6f4f4] text-[#0d7377] font-semibold">Published projects</a>
+      <a href="#stats" class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50">Archive growth chart</a>
+      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1.5">Portals</div>
+      <a href="../register/index.html" class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50">Register &amp; OTP</a>
+      <a href="../student/index.html" class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50">Student workspace</a>
+      <a href="../advisor/index.html" class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50">Advisor portal</a>
+      <a href="../examiner/index.html" class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50">Examiner portal</a>
+      <a href="../depthead/index.html" class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50">Dept Head console</a>
+    </nav>
+    <div class="p-3 border-t border-slate-100 text-xs text-slate-500">
+      Ratings &amp; comments are saved locally in your browser.
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600">☰</button>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Public Project Repository</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Live demos, screenshots, features, ratings &amp; community feedback</p>
+        </div>
+      </div>
+      <input id="searchBox" placeholder="Search title, feature, year..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs w-44 sm:w-64 focus:outline-none focus:border-[#0d7377]" />
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+      <section id="projects" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></section>
+
+      <section id="stats" class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="font-bold text-slate-900 mb-3">Archived Projects by Year (Chart.js)</h2>
+        <div class="h-64"><canvas id="repoChart"></canvas></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'hu_ppms_public_repo_v1';
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'p1',
+        title: 'Smart Campus Attendance System Using QR & Geofencing',
+        year: 2025,
+        department: 'Information Technology',
+        authors: 'Abebe K., Tigist B., Samuel G.',
+        score: 91,
+        liveUrl: 'https://example.edu.et/hu-qr-attendance',
+        image: 'https://placehold.co/640x360/0d7377/ffffff?text=QR+%26+Geofence+Attendance',
+        description: 'Automated lecture check-in platform combining dynamic QR tokens, campus GPS boundaries, and instant exportable reports for instructors.',
+        features: ['Dynamic QR Check-In', 'GPS Geofencing', 'CSV Attendance Export', 'Role Dashboards'],
+        ratings: [5, 5, 4, 5],
+        comments: [
+          { author: 'Dr. Selamawit T.', text: 'Clean geofencing fallback and very practical for large IT labs.', time: '2d ago' },
+        ],
+      },
+      {
+        id: 'p2',
+        title: 'Web-Based Student Clearance & Document Verification Portal',
+        year: 2024,
+        department: 'Information Technology',
+        authors: 'Hanna M., Bereket T., Elias D.',
+        score: 88,
+        liveUrl: 'https://example.edu.et/hu-clearance-portal',
+        image: 'https://placehold.co/640x360/095256/fef08a?text=Student+Clearance+Portal',
+        description: 'Replaces multi-office paper signatures with digital department sign-offs, QR-verified transcripts, and real-time status tracking.',
+        features: ['Digital Sign-Offs', 'QR Transcript Check', 'Audit Trail', 'Email Alerts'],
+        ratings: [4, 4, 5],
+        comments: [
+          { author: 'Samuel G.', text: 'Cut our graduation clearance time down to a single afternoon.', time: '5d ago' },
+        ],
+      },
+      {
+        id: 'p3',
+        title: 'AI-Assisted Crop Disease Detection for Southern Ethiopia',
+        year: 2025,
+        department: 'Computer Science',
+        authors: 'Kebede W., Rahel S., Nathan F.',
+        score: 94,
+        liveUrl: 'https://example.edu.et/hu-crop-vision',
+        image: 'https://placehold.co/640x360/f59e0b/095256?text=Crop+Disease+AI',
+        description: 'Mobile-first leaf diagnostic tool offering offline-ready triage guidance and Amharic/English recommendations for extension workers.',
+        features: ['Leaf Image Triage', 'Offline Cache', 'Bilingual Tips', 'Field Map'],
+        ratings: [5, 5, 5, 4, 5],
+        comments: [],
+      },
+    ];
+
+    function loadProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_PROJECTS;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PROJECTS;
+      } catch {
+        return DEFAULT_PROJECTS;
+      }
+    }
+
+    let projects = loadProjects();
+    let searchQuery = '';
+
+    function saveProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      } catch {}
+    }
+
+    function avgRating(ratings) {
+      if (!ratings || !ratings.length) return '0.0';
+      return (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects');
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = projects.filter((p) => {
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.department.toLowerCase().includes(q) ||
+          String(p.year).includes(q) ||
+          p.features.some((f) => f.toLowerCase().includes(q))
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No published projects match your search.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((p) => {
+          const avg = avgRating(p.ratings);
+          const starsHtml = [1, 2, 3, 4, 5]
+            .map((n) => {
+              const filled = n <= Math.round(Number(avg));
+              return `<button type="button" data-rate-id="${p.id}" data-rate-val="${n}" class="text-base leading-none ${filled ? 'text-[#f59e0b]' : 'text-slate-300'} hover:scale-110 transition" title="Rate ${n} out of 5">★</button>`;
+            })
+            .join('');
+
+          const featuresHtml = p.features
+            .map((f) => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#e6f4f4] text-[#095256]">${escapeHtml(f)}</span>`)
+            .join('');
+
+          const commentsHtml = p.comments.length
+            ? p.comments
+                .map(
+                  (c) => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div class="flex justify-between text-[10px] text-slate-500 mb-0.5"><strong class="text-slate-700">${escapeHtml(c.author)}</strong><span>${escapeHtml(c.time)}</span></div>
+                    <p class="text-slate-700">${escapeHtml(c.text)}</p>
+                  </div>`
+                )
+                .join('')
+            : '<p class="text-xs text-slate-400">No public comments yet. Be the first to review.</p>';
+
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col shadow-sm">
+              <div class="relative h-44 bg-slate-100">
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" onerror="this.src='https://placehold.co/640x360/0d7377/ffffff?text=Hawassa+University+PPMS'" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#095256]/90 text-white">${p.year} • ${escapeHtml(p.department)}</span>
+                <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white">${p.score}%</span>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col space-y-3">
+                <div>
+                  <h2 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(p.title)}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(p.authors)}</p>
+                </div>
+
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.description)}</p>
+
+                <div class="flex flex-wrap gap-1.5">${featuresHtml}</div>
+
+                <div class="pt-1 flex items-center justify-between gap-2 border-t border-slate-100">
+                  <div class="flex items-center gap-1">
+                    ${starsHtml}
+                    <span class="text-xs font-bold text-slate-800 ml-1">${avg}/5</span>
+                    <span class="text-[11px] text-slate-400">(${p.ratings.length})</span>
+                  </div>
+                  <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#0d7377] text-white hover:bg-[#095256] transition shrink-0">
+                    Live Demo ↗
+                  </a>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 space-y-2">
+                  <div class="text-[11px] font-bold text-slate-700">Public Comments (${p.comments.length})</div>
+                  <div class="space-y-1.5 max-h-32 overflow-y-auto pr-1">${commentsHtml}</div>
+                  <form data-comment-form="${p.id}" class="flex gap-1.5 pt-1">
+                    <input name="author" placeholder="Your name" class="w-24 px-2 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                    <input name="text" required placeholder="Add a public comment..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Post</button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('[data-rate-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-rate-id');
+          const val = Number(btn.getAttribute('data-rate-val'));
+          projects = projects.map((proj) => (proj.id === id ? { ...proj, ratings: [...proj.ratings, val] } : proj));
+          saveProjects();
+          renderProjects();
+        });
+      });
+
+      grid.querySelectorAll('[data-comment-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = form.getAttribute('data-comment-form');
+          const author = (form.elements.author.value || 'Visitor').trim();
+          const text = form.elements.text.value.trim();
+          if (!text) return;
+          projects = projects.map((proj) =>
+            proj.id === id
+              ? { ...proj, comments: [...proj.comments, { author, text, time: 'Just now' }] }
+              : proj
+          );
+          saveProjects();
+          renderProjects();
+        });
+      });
+    }
+
+    renderProjects();
+
+    const chartCanvas = document.getElementById('repoChart');
+    if (typeof Chart !== 'undefined' && chartCanvas) {
+      new Chart(chartCanvas, {
+        type: 'line',
+        data: {
+          labels: ['2022', '2023', '2024', '2025', '2026'],
+          datasets: [{ label: 'Archived Projects', data: [18, 26, 34, 45, 52], borderColor: '#0d7377', backgroundColor: 'rgba(245, 158, 11, 0.15)', fill: true, tension: 0.3 }],
+        },
+        options: { responsive: true, maintainAspectRatio: false },
+      });
+    } else if (chartCanvas) {
+      chartCanvas.parentElement.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-500">Chart library unavailable offline.</div>';
+    }
+
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    backdrop.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

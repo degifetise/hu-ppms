@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hawassa University PPMS — Advisor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 flex">
+    <!-- Mobile sidebar backdrop -->
+    <div
+      id="backdrop"
+      class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"
+    ></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0"
+    >
+      <div
+        class="h-1.5 w-full bg-gradient-to-r from-[#0d7377] via-[#f59e0b] to-[#e11d48]"
+      ></div>
+      <div class="h-16 px-4 border-b border-slate-100 flex items-center gap-3">
+        <svg
+          class="h-10 w-10 shrink-0 rounded-full bg-white p-0.5 ring-2 ring-[#f59e0b]"
+          viewBox="0 0 100 100"
+          aria-label="Hawassa University Logo"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="46"
+            fill="#fff"
+            stroke="#095256"
+            stroke-width="5"
+          />
+          <circle cx="50" cy="50" r="35" fill="#0d7377" />
+          <rect
+            x="32"
+            y="42"
+            width="36"
+            height="22"
+            rx="3"
+            fill="#fef08a"
+            stroke="#e11d48"
+            stroke-width="2.5"
+          />
+          <line
+            x1="50"
+            y1="42"
+            x2="50"
+            y2="64"
+            stroke="#e11d48"
+            stroke-width="2"
+          />
+        </svg>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-[#095256] truncate">
+            Hawassa University
+          </div>
+          <div
+            class="text-[10px] font-semibold text-[#f59e0b] uppercase tracking-wider"
+          >
+            Advisor Portal
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-[13px]">
+        <div
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-1 pb-1.5"
+        >
+          Supervision
+        </div>
+        <a
+          href="#teams"
+          class="block px-3 py-2.5 rounded-xl bg-[#e6f4f4] text-[#0d7377] font-semibold"
+          >Assigned teams (2+)</a
+        >
+        <a
+          href="#chart"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Progress chart</a
+        >
+
+        <div
+          class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1.5"
+        >
+          Portals
+        </div>
+        <a
+          href="../student/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Student workspace</a
+        >
+        <a
+          href="../examiner/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Examiner evaluation</a
+        >
+        <a
+          href="../depthead/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Dept Head console</a
+        >
+        <a
+          href="../visitor/index.html"
+          class="block px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50"
+          >Public repository</a
+        >
+      </nav>
+
+      <div class="p-3 border-t border-slate-100 space-y-2">
+        <div class="px-3 py-2 rounded-xl bg-slate-50 text-xs">
+          <div class="font-semibold text-slate-800">Mr. Girma N.</div>
+          <div class="text-slate-500">Faculty Advisor • Multi-Team</div>
+        </div>
+        <a
+          href="../register/index.html"
+          class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-600"
+          >Sign out / Register</a
+        >
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header
+        class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30"
+      >
+        <div class="flex items-center gap-3">
+          <button
+            id="menuBtn"
+            type="button"
+            class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900">
+              Faculty Advisor Supervision
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              Select an assigned team to discuss, leave feedback, and track
+              progress
+            </p>
+          </div>
+        </div>
+        <span
+          id="approvalBadge"
+          class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800"
+          >Proposal In Review</span
+        >
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+        <section id="teams" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900 text-sm">
+                Assigned Teams (Click to Inspect)
+              </h2>
+              <span
+                id="teamCountBadge"
+                class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#e6f4f4] text-[#0d7377]"
+                >3 Active</span
+              >
+            </div>
+            <div id="teamList" class="space-y-2.5"></div>
+          </div>
+
+          <div
+            id="teamDetail"
+            class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 space-y-5"
+          ></div>
+        </section>
+
+        <section
+          id="chart"
+          class="bg-white rounded-2xl border border-slate-200 p-6"
+        >
+          <h2 class="font-bold text-slate-900 mb-3">
+            Advisor Supervision Progress (Chart.js)
+          </h2>
+          <div class="h-64"><canvas id="advisorChart"></canvas></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "hu_ppms_advisor_teams_v1";
+      const DEFAULT_TEAMS = [
+        {
+          id: "g04",
+          name: "IT Group 04 — Innovators",
+          title: "Project Proposal Management System (PPMS)",
+          members:
+            "Degife Tise, Yitayal Minale, Abraham Ayssa, Mihret Wondimagegn",
+          semester: "Semester 1: Proposal",
+          status: "Proposal In Review",
+          progress: 72,
+          proposalApproved: false,
+          finalApproved: false,
+          resubmissions: "0 / 2 used",
+          comments: [
+            {
+              author: "Mr. Girma N.",
+              text: "Good problem statement. Expand the security methodology section before defense.",
+              time: "2d ago",
+            },
+            {
+              author: "Degife Tise (Leader)",
+              text: "Noted! We are updating the OTP & RBAC diagram tonight.",
+              time: "1d ago",
+            },
+          ],
+        },
+        {
+          id: "g07",
+          name: "IT Group 07 — CloudBuilders",
+          title: "Automated Dormitory Allocation System for HU",
+          members: "Dereje Degefu, Henok Beyene, Yabibal Mengiste",
+          semester: "Semester 2: Implementation",
+          status: "Progress Check",
+          progress: 84,
+          proposalApproved: true,
+          finalApproved: false,
+          resubmissions: "1 / 2 used",
+          comments: [
+            {
+              author: "Mr. Girma N.",
+              text: "API endpoints look solid. Please add unit tests for room conflict checks.",
+              time: "3d ago",
+            },
+          ],
+        },
+        {
+          id: "g11",
+          name: "IT Group 11 — HawassaAI",
+          title: "Amharic Lecture Note Summarizer",
+          members: "Rahel S., Nathan F., Mekdes A.",
+          semester: "Semester 1: Proposal",
+          status: "Needs Revision",
+          progress: 58,
+          proposalApproved: false,
+          finalApproved: false,
+          resubmissions: "0 / 2 used",
+          comments: [
+            {
+              author: "Mr. Girma N.",
+              text: "Clarify dataset size and baseline evaluation metrics.",
+              time: "4d ago",
+            },
+          ],
+        },
+      ];
+
+      function loadTeams() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return DEFAULT_TEAMS;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length
+            ? parsed
+            : DEFAULT_TEAMS;
+        } catch {
+          return DEFAULT_TEAMS;
+        }
+      }
+
+      let teams = loadTeams();
+      let selectedId = teams[0].id;
+      let advisorChart = null;
+
+      function saveTeams() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(teams));
+        } catch {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function updateChart() {
+        const canvas = document.getElementById("advisorChart");
+        if (!canvas) return;
+        if (typeof Chart === "undefined") {
+          canvas.parentElement.innerHTML =
+            '<div class="h-full flex items-center justify-center text-xs text-slate-500">Chart library unavailable offline.</div>';
+          return;
+        }
+        const labels = teams.map((t) => t.name.split(" — ")[0]);
+        const values = teams.map((t) => t.progress);
+        if (advisorChart) {
+          advisorChart.data.labels = labels;
+          advisorChart.data.datasets[0].data = values;
+          advisorChart.update();
+          return;
+        }
+        advisorChart = new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Progress %",
+                data: values,
+                backgroundColor: ["#0d7377", "#f59e0b", "#095256"],
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { max: 100, beginAtZero: true } },
+          },
+        });
+      }
+
+      function renderAdvisorWorkspace() {
+        const team = teams.find((t) => t.id === selectedId) || teams[0];
+        const listEl = document.getElementById("teamList");
+        const detailEl = document.getElementById("teamDetail");
+        const badgeEl = document.getElementById("approvalBadge");
+        const countEl = document.getElementById("teamCountBadge");
+
+        countEl.textContent = `${teams.length} Active`;
+        badgeEl.textContent = team.finalApproved
+          ? "Final Approved"
+          : team.proposalApproved
+            ? "Proposal Approved"
+            : team.status;
+
+        listEl.innerHTML = teams
+          .map((t) => {
+            const active = t.id === team.id;
+            return `
+            <button type="button" data-select-team="${t.id}" class="w-full text-left p-4 rounded-2xl border transition ${
+              active
+                ? "bg-[#e6f4f4] border-[#0d7377] ring-1 ring-[#0d7377]/30"
+                : "bg-white border-slate-200 hover:bg-slate-50"
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-slate-900">${escapeHtml(t.name)}</span>
+                <span class="text-xs font-extrabold text-[#0d7377]">${t.progress}%</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-1">${escapeHtml(t.title)}</p>
+              <div class="mt-2.5 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full bg-[#0d7377] rounded-full" style="width:${t.progress}%"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+                <span>${escapeHtml(t.semester)}</span>
+                <span class="font-semibold text-[#095256]">${t.comments.length} notes</span>
+              </div>
+            </button>
+          `;
+          })
+          .join("");
+
+        const commentsHtml = team.comments
+          .map(
+            (c) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <strong class="text-slate-800">${escapeHtml(c.author)}</strong>
+                <span>${escapeHtml(c.time)}</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(c.text)}</p>
+            </div>
+          `,
+          )
+          .join("");
+
+        detailEl.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0d7377]">${escapeHtml(team.semester)}</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5">${escapeHtml(team.name)}</h2>
+            <p class="text-sm text-slate-600">${escapeHtml(team.title)}</p>
+            <p class="text-xs text-slate-500 mt-1">Members: ${escapeHtml(team.members)}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="approveProposalBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold ${
+              team.proposalApproved
+                ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                : "bg-[#0d7377] text-white hover:bg-[#095256]"
+            }">${team.proposalApproved ? "✓ Proposal Approved" : "Approve Proposal"}</button>
+            <button type="button" id="finalApproveBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold ${
+              team.finalApproved
+                ? "bg-emerald-600 text-white"
+                : "bg-amber-500 text-white hover:bg-amber-600"
+            }">${team.finalApproved ? "✓ Final Approved" : "Grant Final Approval"}</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] text-slate-500">Current Status</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(team.status)}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] text-slate-500">Resubmissions</div>
+            <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHtml(team.resubmissions)}</div>
+          </div>
+          <label class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 block">
+            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+              <span>Track Progress</span>
+              <span class="font-bold text-[#0d7377]">${team.progress}%</span>
+            </div>
+            <input id="progressSlider" type="range" min="0" max="100" value="${team.progress}" class="w-full accent-[#0d7377]" />
+          </label>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#e6f4f4]/50 border border-[#0d7377]/20 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-[#095256]">Milestones:</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium">${team.proposalApproved ? "✓ Proposal" : "• Proposal"}</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium">${team.progress >= 75 ? "✓ Prototype" : "• Prototype"}</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium">${team.finalApproved ? "✓ Final Defense" : "• Final Defense"}</span>
+          </div>
+          <button type="button" id="resetDemoBtn" class="text-[11px] font-semibold text-slate-600 hover:text-[#e11d48] underline">Reset demo data</button>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Supervision Discussion &amp; Feedback</h3>
+          <div class="space-y-2 max-h-60 overflow-y-auto pr-1">${commentsHtml}</div>
+          <form id="feedbackForm" class="flex flex-col sm:flex-row gap-2 pt-1">
+            <select id="statusSelect" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+              <option value="Proposal In Review" ${team.status === "Proposal In Review" ? "selected" : ""}>Proposal In Review</option>
+              <option value="Needs Revision" ${team.status === "Needs Revision" ? "selected" : ""}>Needs Revision</option>
+              <option value="Progress Check" ${team.status === "Progress Check" ? "selected" : ""}>Progress Check</option>
+              <option value="Ready for Defense" ${team.status === "Ready for Defense" ? "selected" : ""}>Ready for Defense</option>
+            </select>
+            <input id="feedbackInput" required placeholder="Write feedback, suggestions, or discussion reply..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#0d7377]" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#095256] text-white text-xs font-semibold hover:bg-[#0d7377]">Post Feedback</button>
+          </form>
+        </div>
+      `;
+
+        listEl.querySelectorAll("[data-select-team]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedId = btn.getAttribute("data-select-team");
+            renderAdvisorWorkspace();
+          });
+        });
+
+        document
+          .getElementById("approveProposalBtn")
+          .addEventListener("click", () => {
+            teams = teams.map((t) =>
+              t.id === team.id
+                ? { ...t, proposalApproved: true, status: "Proposal Approved" }
+                : t,
+            );
+            saveTeams();
+            renderAdvisorWorkspace();
+          });
+
+        document
+          .getElementById("finalApproveBtn")
+          .addEventListener("click", () => {
+            teams = teams.map((t) =>
+              t.id === team.id
+                ? {
+                    ...t,
+                    finalApproved: true,
+                    progress: Math.max(t.progress, 90),
+                    status: "Ready for Defense",
+                  }
+                : t,
+            );
+            saveTeams();
+            renderAdvisorWorkspace();
+            updateChart();
+          });
+
+        document
+          .getElementById("progressSlider")
+          .addEventListener("input", (e) => {
+            const val = Number(e.target.value);
+            teams = teams.map((t) =>
+              t.id === team.id ? { ...t, progress: val } : t,
+            );
+            saveTeams();
+            renderAdvisorWorkspace();
+            updateChart();
+          });
+
+        document
+          .getElementById("feedbackForm")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = document.getElementById("feedbackInput").value.trim();
+            const nextStatus = document.getElementById("statusSelect").value;
+            if (!text) return;
+            teams = teams.map((t) =>
+              t.id === team.id
+                ? {
+                    ...t,
+                    status: nextStatus,
+                    comments: [
+                      ...t.comments,
+                      {
+                        author: "Mr. Girma N. (Advisor)",
+                        text,
+                        time: "Just now",
+                      },
+                    ],
+                  }
+                : t,
+            );
+            saveTeams();
+            renderAdvisorWorkspace();
+          });
+
+        document
+          .getElementById("resetDemoBtn")
+          .addEventListener("click", () => {
+            teams = DEFAULT_TEAMS.map((t) => ({
+              ...t,
+              comments: [...t.comments],
+            }));
+            selectedId = teams[0].id;
+            saveTeams();
+            renderAdvisorWorkspace();
+            updateChart();
+          });
+      }
+
+      renderAdvisorWorkspace();
+      updateChart();
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      });
+      backdrop.addEventListener("click", () => {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      });
+    </script>
+  </body>
+</html>
