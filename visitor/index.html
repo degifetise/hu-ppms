@@ -486,6 +486,50 @@
             <div id="deptPillBar" class="flex flex-wrap gap-1.5"></div>
           </div>
 
+          <!-- Live Duplicate Title Checker & Best-Title Picker -->
+          <div class="hu-card p-5 space-y-3 border-l-4 border-l-amber-500">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">
+                  Live
+                  <span class="font-editorial italic text-teal-800"
+                    >Duplicate Title Checker</span
+                  >
+                  &amp; Best-Title Picker
+                </h3>
+                <p class="text-xs text-slate-500">
+                  Type 1 candidate title per line (up to 5) — overlap scores
+                  update live against the archive, and the best pick is
+                  highlighted.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  id="liveCheckerSummary"
+                  class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600"
+                  >Waiting for titles</span
+                >
+                <button
+                  id="clearCandidateTitlesBtn"
+                  type="button"
+                  class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="candidateTitlesInput"
+              rows="3"
+              placeholder="Smart Campus Attendance & Biometric Sync&#10;Sidama Coffee Traceability & Farmer Wallet&#10;Amharic Voice Lab Assistant for Students"
+              class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-teal-600"
+            ></textarea>
+            <div
+              id="titleCheckResults"
+              class="grid grid-cols-1 md:grid-cols-3 gap-2.5"
+            ></div>
+          </div>
+
           <div
             id="projectGrid"
             class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
@@ -573,6 +617,22 @@
 
     <script>
       const STORAGE_KEY = "hu_ppms_visitor_v1";
+      const DRAFT_TITLE_KEY = "hu_ppms_draft_title_v1";
+      const STOP_WORDS = new Set([
+        "and",
+        "the",
+        "for",
+        "of",
+        "in",
+        "to",
+        "a",
+        "an",
+        "with",
+        "on",
+        "system",
+        "portal",
+        "app",
+      ]);
       const DEPARTMENTS = [
         "Information Technology",
         "Computer Science",
@@ -693,6 +753,106 @@
       const saveState = () =>
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
 
+      function tokenizeTitle(str) {
+        return str
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, " ")
+          .split(/\s+/)
+          .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
+      }
+
+      function scoreTitleSimilarity(candidate, project) {
+        const a = new Set(tokenizeTitle(candidate));
+        const b = new Set(
+          tokenizeTitle(`${project.title} ${project.abstract}`),
+        );
+        if (!a.size || !b.size) return 0;
+        let overlap = 0;
+        a.forEach((w) => {
+          if (b.has(w)) overlap += 1;
+        });
+        return Math.round((overlap / Math.max(a.size, 1)) * 100);
+      }
+
+      function renderLiveDuplicateCheck() {
+        const raw = document.getElementById("candidateTitlesInput").value;
+        const candidates = raw
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 5);
+        const resultsEl = document.getElementById("titleCheckResults");
+        const summaryEl = document.getElementById("liveCheckerSummary");
+
+        if (!candidates.length) {
+          resultsEl.innerHTML = "";
+          summaryEl.textContent = "Waiting for titles";
+          summaryEl.className =
+            "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600";
+          return;
+        }
+
+        const scored = candidates.map((title) => {
+          let bestMatch = null;
+          let maxSim = 0;
+          appState.projects.forEach((p) => {
+            const sim = scoreTitleSimilarity(title, p);
+            if (sim >= maxSim) {
+              maxSim = sim;
+              bestMatch = p;
+            }
+          });
+          return { title, maxSim, bestMatch };
+        });
+
+        const bestPick = [...scored].sort(
+          (x, y) => x.maxSim - y.maxSim || y.title.length - x.title.length,
+        )[0];
+        summaryEl.textContent = `Best: ${bestPick.maxSim}% overlap`;
+        summaryEl.className =
+          bestPick.maxSim >= 60
+            ? "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200"
+            : "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200";
+
+        resultsEl.innerHTML = "";
+        scored.forEach((item) => {
+          const isBest = item.title === bestPick.title;
+          const tone =
+            item.maxSim >= 60
+              ? "border-rose-300 bg-rose-50/60 text-rose-900"
+              : item.maxSim >= 35
+                ? "border-amber-300 bg-amber-50/60 text-amber-900"
+                : "border-teal-300 bg-teal-50/60 text-teal-900";
+
+          const box = document.createElement("div");
+          box.className = `p-3 rounded-xl border text-xs space-y-2 ${tone}`;
+          box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold">${item.maxSim}% match</span>
+            ${isBest ? '<span class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-bold">Best Pick</span>' : ""}
+          </div>
+          <p class="font-semibold text-slate-900">${item.title}</p>
+          <p class="text-[11px] text-slate-600 truncate">Closest: ${item.bestMatch ? `${item.bestMatch.code} — ${item.bestMatch.title}` : "None"}</p>
+          <button type="button" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold">
+            Pick Title &amp; Send to Register
+          </button>
+        `;
+          box.querySelector("button").addEventListener("click", () => {
+            localStorage.setItem(
+              DRAFT_TITLE_KEY,
+              JSON.stringify({
+                title: item.title,
+                department: document.getElementById("deptFilter").value,
+                track: document.getElementById("trackFilter").value,
+                checkedAt: new Date().toISOString(),
+              }),
+            );
+            window.location.href = "../register/index.html";
+          });
+          resultsEl.appendChild(box);
+        });
+      }
+
       function openModal(p) {
         document.getElementById("modalCode").textContent =
           `${p.code} • ${p.track} • ${p.year}`;
@@ -746,7 +906,6 @@
           list.appendChild(btn);
         });
 
-        // Pills above grid
         const pillBar = document.getElementById("deptPillBar");
         pillBar.innerHTML = "";
         ["all", ...DEPARTMENTS].forEach((dept) => {
@@ -917,6 +1076,7 @@
         renderSidebarDepartments();
         renderSavedList();
         renderProjects();
+        renderLiveDuplicateCheck();
       }
 
       const sidebar = document.getElementById("sidebar");
@@ -944,6 +1104,16 @@
             );
         },
       );
+
+      document
+        .getElementById("candidateTitlesInput")
+        .addEventListener("input", renderLiveDuplicateCheck);
+      document
+        .getElementById("clearCandidateTitlesBtn")
+        .addEventListener("click", () => {
+          document.getElementById("candidateTitlesInput").value = "";
+          renderLiveDuplicateCheck();
+        });
 
       document.getElementById("exportBtn").addEventListener("click", () => {
         const a = document.createElement("a");
